@@ -3,338 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Only Stud | JEE Test Series</title>
-
+<title>Only Stud | JEE Main</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #0b1120;
-    color: white;
-}
-
-header {
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #243047;
-}
-
-.logo {
-    color: #63a4ff;
-    font-size: 26px;
-    font-weight: bold;
-}
-
-.hero {
-    text-align: center;
-    padding: 80px 20px;
-}
-
-.hero h1 {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.hero span {
-    color: #63a4ff;
-}
-
-.hero p {
-    color: #aab6ca;
-    margin: 15px 0 25px;
-}
-
-button {
-    background: #3478f6;
-    color: white;
-    border: none;
-    padding: 14px 25px;
-    border-radius: 9px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #2362d6;
-}
-
-.container {
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-    margin: 30px 0;
-}
-
-.card {
-    background: #151f33;
-    border: 1px solid #263650;
-    padding: 22px;
-    border-radius: 12px;
-}
-
-.card h3 {
-    margin-bottom: 10px;
-    color: #63a4ff;
-}
-
-.card p {
-    color: #b8c3d5;
-}
-
-#testBox {
-    display: none;
-    background: #151f33;
-    padding: 25px;
-    border-radius: 14px;
-    margin-top: 25px;
-}
-
-#question {
-    margin: 20px 0;
-    font-size: 20px;
-}
-
-.option {
-    display: block;
-    width: 100%;
-    text-align: left;
-    margin: 10px 0;
-    background: #202d44;
-}
-
-.option.selected {
-    background: #3478f6;
-}
-
-#result {
-    margin-top: 20px;
-    font-size: 22px;
-    color: #63a4ff;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #8290a8;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef2f8;color:#18243a}
+header{background:#101b30;color:white;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#63a4ff}
+header small{color:#cbd5e1}
+.screen{max-width:1100px;margin:auto;padding:20px}
+.panel{background:white;border-radius:12px;padding:20px;box-shadow:0 2px 12px #0001;margin-bottom:15px}
+button{border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:bold}
+.primary{background:#2563eb;color:white}
+.secondary{background:#e5eaf3;color:#24344d}
+.start{text-align:center;padding:40px 20px}
+.start h1{font-size:35px;color:#1d4ed8}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px}
+.stat{background:#f0f5ff;padding:15px;border-radius:10px;min-width:130px}
+.exam{display:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-size:22px;font-weight:bold;color:#dc2626}
+.subjects{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+.subjects button{background:#e5eaf3}
+.subjects button.active{background:#2563eb;color:white}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:15px}
+.question{font-size:20px;line-height:1.5;margin:25px 0}
+.options button{display:block;width:100%;text-align:left;margin:10px 0;background:#f1f5f9;font-size:16px}
+.options button.selected{background:#dbeafe;border:2px solid #2563eb}
+.options button:disabled{opacity:.55;cursor:not-allowed}
+.navbuttons{display:flex;justify-content:space-between;gap:8px;margin-top:25px;flex-wrap:wrap}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:15px}
+.palette button{padding:10px 0;background:#e5eaf3}
+.palette button.current{outline:3px solid #2563eb}
+.palette button.answered{background:#16a34a;color:white}
+.palette button.review{background:#a855f7;color:white}
+.palette button.answered.review{background:#a855f7;color:white}
+.legend{font-size:12px;color:#475569;line-height:2}
+.result{display:none}
+.result h1{color:#2563eb}
+.subjectresult{display:flex;gap:10px;flex-wrap:wrap}
+.subjectresult div{background:#f1f5f9;padding:15px;border-radius:10px;flex:1;min-width:120px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.palette{grid-template-columns:repeat(5,1fr)}.screen{padding:10px}.question{font-size:18px}}
 </style>
 </head>
-
 <body>
 
 <header>
-    <div class="logo">ONLY STUD</div>
-    <div>JEE MAIN TEST SERIES</div>
+  <div class="logo">ONLY STUD</div>
+  <small>JEE MAIN MOCK TEST</small>
 </header>
 
-<section class="hero">
-    <h1>Prepare. Practice. <span>Perform.</span></h1>
-    <p>Your practice. Your progress. Your rank.</p>
-    <button onclick="startTest()">Start Demo Test</button>
-</section>
+<div class="screen">
 
-<div class="container">
+<div class="panel start" id="startScreen">
+  <h1>JEE MAIN FULL MOCK</h1>
+  <p>Practice like the real exam.</p>
+  <div class="stats">
+    <div class="stat"><b>75</b><br>Questions</div>
+    <div class="stat"><b>300</b><br>Total Marks</div>
+    <div class="stat"><b>180 min</b><br>Duration</div>
+    <div class="stat"><b>+4 / −1</b><br>Marking</div>
+  </div>
+  <p>Physics 25 · Chemistry 25 · Mathematics 25</p>
+  <button class="primary" onclick="startExam()">START TEST</button>
+</div>
 
-    <div class="cards">
-        <div class="card">
-            <h3>Physics</h3>
-            <p>Practice Physics MCQs</p>
-        </div>
+<div class="exam" id="examScreen">
 
-        <div class="card">
-            <h3>Chemistry</h3>
-            <p>Practice Chemistry MCQs</p>
-        </div>
+  <div class="panel topbar">
+    <div><b>JEE MAIN MOCK TEST</b><br><small id="subjectLabel">Physics</small></div>
+    <div class="timer" id="timer">03:00:00</div>
+    <button class="primary" onclick="confirmSubmit()">Submit Test</button>
+  </div>
 
-        <div class="card">
-            <h3>Mathematics</h3>
-            <p>Practice Maths MCQs</p>
-        </div>
+  <div class="subjects">
+    <button class="active" onclick="switchSubject(0)">Physics</button>
+    <button onclick="switchSubject(1)">Chemistry</button>
+    <button onclick="switchSubject(2)">Mathematics</button>
+  </div>
+
+  <div class="layout">
+
+    <div class="panel">
+      <div class="topbar">
+        <b id="qNumber">Question 1</b>
+        <button class="secondary" onclick="toggleReview()">Mark for Review</button>
+      </div>
+
+      <div class="question" id="questionText"></div>
+      <div class="options" id="options"></div>
+
+      <div class="navbuttons">
+        <button class="secondary" onclick="previousQuestion()">Previous</button>
+        <button class="secondary" onclick="clearAnswer()">Clear Answer</button>
+        <button class="primary" onclick="nextQuestion()">Save & Next</button>
+      </div>
     </div>
 
-    <div id="testBox">
-        <h2>JEE Demo Test</h2>
-        <p id="timer">Time: 05:00</p>
-        <p id="question"></p>
-        <div id="options"></div>
-
-        <button onclick="nextQuestion()" id="nextBtn">
-            Next Question
-        </button>
-
-        <div id="result"></div>
+    <div class="panel">
+      <b>Question Palette</b>
+      <p id="paletteSubject">Physics</p>
+      <div class="legend">
+        🟩 Answered &nbsp; 🟪 Review<br>
+        ⬜ Not answered &nbsp; 🔵 Current
+      </div>
+      <div class="palette" id="palette"></div>
     </div>
+
+  </div>
+</div>
+
+<div class="panel result" id="resultScreen">
+  <h1>Test Completed!</h1>
+  <h2 id="scoreText"></h2>
+  <div class="subjectresult" id="subjectResult"></div>
+  <p id="detailText"></p>
+  <button class="primary" onclick="location.reload()">Back to Home</button>
+</div>
 
 </div>
 
-<footer>
-    © 2026 Only Stud | Keep Learning
-</footer>
-
 <script>
-
-const questions = [
-    {
-        q: "What is the SI unit of force?",
-        options: ["Joule", "Newton", "Watt", "Pascal"],
-        answer: 1
-    },
-    {
-        q: "What is the derivative of x²?",
-        options: ["x", "2x", "x²", "2"],
-        answer: 1
-    },
-    {
-        q: "Which particle has a negative charge?",
-        options: ["Proton", "Neutron", "Electron", "Photon"],
-        answer: 2
-    },
-    {
-        q: "What is the value of sin 90°?",
-        options: ["0", "1", "-1", "1/2"],
-        answer: 1
-    },
-    {
-        q: "What is the chemical formula of water?",
-        options: ["CO2", "O2", "H2O", "H2"],
-        answer: 2
-    }
+// Starter question bank. The rest of the paper will be added later.
+const bank = [
+ {s:0,q:"The SI unit of force is:",o:["Joule","Newton","Watt","Pascal"],a:1},
+ {s:0,q:"If the velocity of an object is constant, its acceleration is:",o:["Zero","One","Increasing","Decreasing"],a:0},
+ {s:0,q:"The dimensional formula of work is:",o:["MLT⁻¹","ML²T⁻²","ML⁻²","MT⁻²"],a:1},
+ {s:1,q:"The chemical formula of water is:",o:["CO₂","H₂O","O₂","H₂"],a:1},
+ {s:1,q:"Atomic number represents the number of:",o:["Neutrons","Nucleons","Protons","Shells"],a:2},
+ {s:2,q:"The derivative of x² with respect to x is:",o:["x","2x","x²","2"],a:1},
+ {s:2,q:"The value of sin 90° is:",o:["0","1","−1","1/2"],a:1},
+ {s:2,q:"The value of 2 + 3 × 4 is:",o:["20","14","24","9"],a:1},
+ {s:0,q:"Which quantity is a scalar?",o:["Velocity","Force","Speed","Displacement"],a:2},
+ {s:1,q:"The pH of a neutral solution at 25°C is approximately:",o:["1","7","10","14"],a:1}
 ];
 
-let current = 0;
-let selected = [];
-let time = 300;
-let timerInterval;
+// 75 total slots; only starter questions are active for now.
+const questions = Array.from({length:75},(_,i)=>{
+  if(bank[i]) return bank[i];
+  return {s:Math.floor(i/25),q:"Question bank entry not added yet.",o:["Not available","Not available","Not available","Not available"],a:-1,placeholder:true};
+});
 
-function startTest() {
-    document.getElementById("testBox").style.display = "block";
-    document.getElementById("result").innerText = "";
+let current=0;
+let answers=Array(75).fill(-1);
+let review=Array(75).fill(false);
+let remaining=180*60;
+let interval=null;
+let finished=false;
 
-    current = 0;
-    selected = [];
-    time = 300;
-
-    clearInterval(timerInterval);
-
-    showQuestion();
-    startTimer();
-
-    document.getElementById("testBox").scrollIntoView({
-        behavior: "smooth"
-    });
+function startExam(){
+ document.getElementById("startScreen").style.display="none";
+ document.getElementById("examScreen").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  remaining--;
+  updateTimer();
+  if(remaining<=0)finishExam();
+ },1000);
 }
 
-function showQuestion() {
-    if (current >= questions.length) {
-        finishTest();
-        return;
-    }
-
-    const q = questions[current];
-
-    document.getElementById("question").innerText =
-        "Q" + (current + 1) + ". " + q.q;
-
-    const optionsDiv = document.getElementById("options");
-    optionsDiv.innerHTML = "";
-
-    q.options.forEach((option, index) => {
-        const btn = document.createElement("button");
-
-        btn.innerText = option;
-        btn.className = "option";
-
-        if (selected[current] === index) {
-            btn.classList.add("selected");
-        }
-
-        btn.onclick = () => {
-            selected[current] = index;
-            showQuestion();
-        };
-
-        optionsDiv.appendChild(btn);
-    });
-
-    document.getElementById("nextBtn").innerText =
-        current === questions.length - 1
-        ? "Submit Test"
-        : "Next Question";
+function updateTimer(){
+ let h=Math.floor(remaining/3600);
+ let m=Math.floor((remaining%3600)/60);
+ let s=remaining%60;
+ document.getElementById("timer").textContent=
+  String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
 
-function nextQuestion() {
-    current++;
-    showQuestion();
+function switchSubject(s){
+ current=s*25;
+ showQuestion();
 }
 
-function startTimer() {
-    updateTimer();
-
-    timerInterval = setInterval(() => {
-        time--;
-        updateTimer();
-
-        if (time <= 0) {
-            finishTest();
-        }
-    }, 1000);
+function showQuestion(){
+ if(finished)return;
+ const q=questions[current];
+ document.getElementById("qNumber").textContent="Question "+(current+1);
+ document.getElementById("subjectLabel").textContent=["Physics","Chemistry","Mathematics"][q.s];
+ document.getElementById("paletteSubject").textContent=["Physics","Chemistry","Mathematics"][q.s];
+ document.getElementById("questionText").textContent=q.q;
+ const options=document.getElementById("options");
+ options.innerHTML="";
+ q.o.forEach((opt,i)=>{
+  const b=document.createElement("button");
+  b.textContent=String.fromCharCode(65+i)+". "+opt;
+  b.className="option"+(answers[current]===i?" selected":"");
+  b.disabled=!!q.placeholder;
+  b.onclick=()=>{answers[current]=i;showQuestion();};
+  options.appendChild(b);
+ });
+ document.querySelectorAll(".subjects button").forEach((b,i)=>b.classList.toggle("active",i===q.s));
+ renderPalette();
 }
 
-function updateTimer() {
-    const min = Math.floor(time / 60);
-    const sec = time % 60;
-
-    document.getElementById("timer").innerText =
-        "Time: " + min + ":" + String(sec).padStart(2, "0");
+function renderPalette(){
+ const p=document.getElementById("palette");
+ p.innerHTML="";
+ const start=Math.floor(current/25)*25;
+ for(let i=start;i<start+25;i++){
+  const b=document.createElement("button");
+  b.textContent=i+1;
+  if(answers[i]!==-1)b.classList.add("answered");
+  if(review[i])b.classList.add("review");
+  if(i===current)b.classList.add("current");
+  b.onclick=()=>{current=i;showQuestion();};
+  p.appendChild(b);
+ }
 }
 
-function finishTest() {
-    clearInterval(timerInterval);
+function nextQuestion(){if(current<74){current++;showQuestion();}}
+function previousQuestion(){if(current>0){current--;showQuestion();}}
+function clearAnswer(){answers[current]=-1;showQuestion();}
+function toggleReview(){review[current]=!review[current];showQuestion();}
 
-    let score = 0;
-    let correct = 0;
-    let wrong = 0;
-    let skipped = 0;
-
-    questions.forEach((q, i) => {
-        if (selected[i] === undefined) {
-            skipped++;
-        } else if (selected[i] === q.answer) {
-            score += 4;
-            correct++;
-        } else {
-            score -= 1;
-            wrong++;
-        }
-    });
-
-    document.getElementById("question").innerText = "Test Completed!";
-    document.getElementById("options").innerHTML = "";
-    document.getElementById("nextBtn").style.display = "none";
-
-    document.getElementById("result").innerHTML =
-        "Score: " + score + "<br>" +
-        "Correct: " + correct + "<br>" +
-        "Wrong: " + wrong + "<br>" +
-        "Skipped: " + skipped;
-
-    document.getElementById("timer").innerText = "Time's up / Submitted";
+function confirmSubmit(){
+ if(confirm("Are you sure you want to submit the test?")){
+  finishExam();
+ }
 }
 
+function finishExam(){
+ if(finished)return;
+ finished=true;
+ clearInterval(interval);
+ let score=0,correct=0,wrong=0,skip=0;
+ let subjectScores=[0,0,0];
+ let subjectCorrect=[0,0,0],subjectWrong=[0,0,0],subjectSkip=[0,0,0];
+ questions.forEach((q,i)=>{
+  if(q.placeholder){return;}
+  if(answers[i]===-1){skip++;subjectSkip[q.s]++;}
+  else if(answers[i]===q.a){score+=4;correct++;subjectScores[q.s]+=4;subjectCorrect[q.s]++;}
+  else{score-=1;wrong++;subjectScores[q.s]-=1;subjectWrong[q.s]++;}
+ });
+ document.getElementById("examScreen").style.display="none";
+ const r=document.getElementById("resultScreen");
+ r.style.display="block";
+ document.getElementById("scoreText").textContent="Score: "+score;
+ document.getElementById("subjectResult").innerHTML=
+ ["Physics","Chemistry","Mathematics"].map((name,i)=>
+ `<div><b>${name}</b><br>Score: ${subjectScores[i]}<br>Correct: ${subjectCorrect[i]}<br>Wrong: ${subjectWrong[i]}<br>Skipped: ${subjectSkip[i]}</div>`
+ ).join("");
+ document.getElementById("detailText").textContent=
+ `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${skip} | Active questions: ${bank.length}`;
+}
 </script>
-
 </body>
 </html>
