@@ -8,7 +8,7 @@
 </main><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script>
 const $=id=>document.getElementById(id),KEY='onlyStudQuestionsV2',DRAFT_KEY='onlyStudDraftV1';
 // CHANGE THIS LINE to set your admin PIN.
-const ADMIN_PIN = '2468';
+const ADMIN_PIN = '1021';
 let draft=[],current=0,answers={},seconds=0,clock=null,questions=[];if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const isAdmin=()=>$('pin').value===ADMIN_PIN;function updateAdminGate(){let allowed=isAdmin();document.getElementById('pdf').disabled=!allowed;document.getElementById('extract').disabled=!allowed;document.getElementById('extractOcr').disabled=!allowed;if(!allowed)document.getElementById('pdf').value=''}document.getElementById('pin').addEventListener('input',updateAdminGate);updateAdminGate();function readSaved(){try{let v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
 function readDraft(){try{let v=JSON.parse(localStorage.getItem(DRAFT_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}function saveDraftLocal(){if(draft.length)localStorage.setItem(DRAFT_KEY,JSON.stringify(draft))}
